@@ -1,11 +1,15 @@
 package com.example.webdevappprojectlab1a.domain;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-    @Entity
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
     @Table(name="location")
     @Getter
     @Setter
@@ -17,6 +21,10 @@ import lombok.Setter;
         private Long locationId;
 
         private String city;
+
+        @OneToMany(mappedBy = "restarauntId", cascade = CascadeType.ALL,orphanRemoval = true)
+        @JsonManagedReference
+        private List<Restaraunt> restaraunts = new ArrayList<>();
 
     }
 

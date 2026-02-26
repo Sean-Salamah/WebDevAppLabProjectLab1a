@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/location")
+@CrossOrigin(origins = "http://localhost:5173")
+@RequestMapping("/api/admin/locations")
 public class LocationController
 {
     private final LocationService locationService;
