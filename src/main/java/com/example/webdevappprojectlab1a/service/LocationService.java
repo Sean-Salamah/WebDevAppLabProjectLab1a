@@ -22,6 +22,6 @@ public class LocationService {
     public List<Location> getAllLocations(){return locationRepository.findAll();}
     public Location addLocation(Location location)
     {
-        return (Location) locationRepository.save(location);
+        return locationRepository.save(location);
     }
 }
